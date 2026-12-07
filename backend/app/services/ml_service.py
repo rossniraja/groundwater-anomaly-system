@@ -22,5 +22,6 @@ def get_stations_data():
 
     return pd.read_csv(
         STATIONS_FILE,
-        low_memory=False
+        low_memory=False,
+        dtype={"station_code": str}
     )

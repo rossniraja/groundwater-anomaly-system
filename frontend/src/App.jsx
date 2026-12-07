@@ -960,20 +960,20 @@ function Forecast({ forecast }) {
             />
 
             <polyline
-              points="20,155 150,145 280,150 410,120 540,100 680,75"
+              points={`20,${chartY(currentLevel, currentLevel, forecastLevel)} 680,${chartY(forecastLevel, currentLevel, forecastLevel)}`}
               className="forecast-line"
             />
 
             <circle
               cx="20"
-              cy="155"
+              cy={chartY(currentLevel, currentLevel, forecastLevel)}
               r="6"
               className="forecast-point"
             />
 
             <circle
               cx="680"
-              cy="75"
+              cy={chartY(forecastLevel, currentLevel, forecastLevel)}
               r="7"
               className="forecast-point"
             />
@@ -1288,3 +1288,10 @@ function getRiskClass(risk) {
 
 
 export default App;
+
+function chartY(value, a, b) {
+  const lo = Math.min(a, b);
+  const hi = Math.max(a, b);
+  if (hi === lo) return 120;
+  return 170 - ((value - lo) / (hi - lo)) * 100;
+}
